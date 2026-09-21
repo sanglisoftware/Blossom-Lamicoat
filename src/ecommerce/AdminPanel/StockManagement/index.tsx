@@ -30,6 +30,8 @@ type MaterialStock = {
   variance: number;
   gramage: string;
   colour: string;
+  grade: string;
+  rollCount: number;
 };
 
 type FabricInward = { id: number; fabricMasterName: string; batchNo: string; qtyMTR: number };
@@ -40,9 +42,10 @@ type StockResponse = {
   fabrics: MaterialStock[];
   pvc: MaterialStock[];
   finishedGoods: MaterialStock[];
+  finishedRolls: MaterialStock[];
 };
 
-type Tab = "chemical" | "mixture" | "fabric" | "pvc" | "finished";
+type Tab = "chemical" | "mixture" | "fabric" | "pvc" | "finished" | "graded";
 
 const number = (value: number) =>
   new Intl.NumberFormat("en-IN", { maximumFractionDigits: 3 }).format(value || 0);
@@ -52,9 +55,9 @@ function Main() {
   const location = useLocation();
   const navigate = useNavigate();
   const queryTab = new URLSearchParams(location.search).get("tab");
-  const activeTab: Tab = queryTab === "mixture" || queryTab === "fabric" || queryTab === "pvc" || queryTab === "finished" ? queryTab : "chemical";
+  const activeTab: Tab = queryTab === "mixture" || queryTab === "fabric" || queryTab === "pvc" || queryTab === "finished" || queryTab === "graded" ? queryTab : "chemical";
 
-  const [stock, setStock] = useState<StockResponse>({ chemicals: [], mixtures: [], fabrics: [], pvc: [], finishedGoods: [] });
+  const [stock, setStock] = useState<StockResponse>({ chemicals: [], mixtures: [], fabrics: [], pvc: [], finishedGoods: [], finishedRolls: [] });
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
   const [returnOpen, setReturnOpen] = useState(false);
@@ -95,10 +98,10 @@ function Main() {
 
   const rows = useMemo(() => {
     const term = search.trim().toLowerCase();
-    const source = activeTab === "chemical" ? stock.chemicals : activeTab === "mixture" ? stock.mixtures : activeTab === "fabric" ? stock.fabrics : activeTab === "pvc" ? stock.pvc : stock.finishedGoods;
+    const source = activeTab === "chemical" ? stock.chemicals : activeTab === "mixture" ? stock.mixtures : activeTab === "fabric" ? stock.fabrics : activeTab === "pvc" ? stock.pvc : activeTab === "graded" ? stock.finishedRolls : stock.finishedGoods;
     return source.filter((row) => {
       const name = "chemicalName" in row ? row.chemicalName : row.name;
-      const details = "chemicalName" in row ? name : `${name} ${row.gramage || ""} ${row.colour || ""}`;
+      const details = "chemicalName" in row ? name : `${name} ${row.gramage || ""} ${row.colour || ""} ${row.grade || ""}`;
       return !term || details.toLowerCase().includes(term);
     });
   }, [activeTab, search, stock]);
@@ -178,13 +181,13 @@ function Main() {
 
       <div className="box p-5">
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          {(["chemical", "mixture", "fabric", "pvc", "finished"] as Tab[]).map((tab) => (
+          {(["chemical", "mixture", "fabric", "pvc", "finished", "graded"] as Tab[]).map((tab) => (
             <Button
               key={tab}
               variant={activeTab === tab ? "primary" : "outline-secondary"}
               onClick={() => selectTab(tab)}
             >
-              {tab === "pvc" ? "PVC Stock" : tab === "finished" ? "Finished Goods Stock" : `${tab[0].toUpperCase()}${tab.slice(1)} Stock`}
+              {tab === "pvc" ? "PVC Stock" : tab === "finished" ? "Uninspected Finished Stock" : tab === "graded" ? "Grade-wise Roll Stock" : `${tab[0].toUpperCase()}${tab.slice(1)} Stock`}
             </Button>
           ))}
           <FormInput
@@ -202,6 +205,8 @@ function Main() {
               <tr>
                 <th className="px-4 py-3 text-left">Sr.No</th>
                 <th className="px-4 py-3 text-left">{activeTab === "chemical" ? "Chemical" : activeTab === "mixture" ? "Product / Mixture" : activeTab === "fabric" ? "Fabric" : activeTab === "pvc" ? "PVC" : "Finished Product"}</th>
+                {activeTab === "graded" && <th className="px-4 py-3 text-left">Grade</th>}
+                {activeTab === "graded" && <th className="px-4 py-3 text-right">Rolls</th>}
                 {activeTab === "fabric" && <th className="px-4 py-3 text-left">GRM</th>}
                 {activeTab === "fabric" && <th className="px-4 py-3 text-left">Color</th>}
                 <th className="px-4 py-3 text-center">Unit</th>
@@ -225,6 +230,8 @@ function Main() {
                   <tr key={chemical ? row.chemicalMasterId : `${row.masterId}-${row.gramage}-${row.colour}`} className="border-t">
                     <td className="px-4 py-3">{index + 1}</td>
                     <td className="px-4 py-3 font-medium">{chemical ? row.chemicalName : row.name}</td>
+                    {!chemical && activeTab === "graded" && <td className="px-4 py-3">{row.grade || "-"}</td>}
+                    {!chemical && activeTab === "graded" && <td className="px-4 py-3 text-right">{row.rollCount || 0}</td>}
                     {!chemical && activeTab === "fabric" && <td className="px-4 py-3">{row.gramage || "-"}</td>}
                     {!chemical && activeTab === "fabric" && <td className="px-4 py-3">{row.colour || "-"}</td>}
                     <td className="px-4 py-3 text-center">{row.unit || "-"}</td>
