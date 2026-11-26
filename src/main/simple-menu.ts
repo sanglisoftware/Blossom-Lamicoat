@@ -43,23 +43,6 @@ const menu: Array<Menu | "divider"> = [
       },
       {
         icon: "Activity",
-        pathname: "/products",
-        title: "Products",
-        subMenu: [
-          {
-            icon: "Zap",
-            pathname: "/product-list",
-            title: "Product List",
-          },
-          {
-            icon: "Zap",
-            pathname: "/product-grid",
-            title: "Product Grid",
-          },
-        ],
-      },
-      {
-        icon: "Activity",
         pathname: "/transactions",
         title: "Transactions",
         subMenu: [

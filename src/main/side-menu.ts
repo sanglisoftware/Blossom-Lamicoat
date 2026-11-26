@@ -493,16 +493,6 @@ const menu: Array<Menu | "divider"> = [
         title: "Form Assignment",
       },
       {
-        icon: "ShoppingBasket",
-        pathname: "/products",
-        title: "Products",
-      },
-      {
-        icon: "ShoppingCart",
-        pathname: "/product-size-master",
-        title: "Product Size Master",
-      },
-      {
         icon: "Ruler",
         pathname: "/unit-of-measurement",
         title: "Unit Of Measurement",
