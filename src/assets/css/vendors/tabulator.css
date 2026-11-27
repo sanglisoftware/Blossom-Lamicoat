@@ -10,9 +10,22 @@
     height: 100vh;
 }
 .tabulator {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    min-width: 100%;
     border: 0;
     background-color: transparent;
+
+    .tabulator-table {
+        min-width: 1200px;
+    }
+
+    .tabulator-cell,
+    .tabulator-col-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
     .tabulator-header {
         font-weight: theme("fontWeight.medium");
         color: theme("colors.slate.500");

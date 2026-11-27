@@ -516,6 +516,11 @@ const menu: Array<Menu | "divider"> = [
     ],
   },
   {
+    icon: "FileText",
+    pathname: "/sales-invoice",
+    title: "Invoicing",
+  },
+  {
     icon: "Wallet",
     title: "Staff Salery Management",
     subMenu: [
@@ -546,17 +551,17 @@ const menu: Array<Menu | "divider"> = [
       },
     ],
   },
-  {
-    icon: "CalendarPlus",
-    title: "Orders",
-    subMenu: [
-      {
-        icon: "ClipboardList",
-        pathname: "/order-list",
-        title: "Order List",
-      },
-    ],
-  },
+  // {
+  //   icon: "CalendarPlus",
+  //   title: "Orders",
+  //   subMenu: [
+  //     {
+  //       icon: "ClipboardList",
+  //       pathname: "/order-list",
+  //       title: "Order List",
+  //     },
+  //   ],
+  // },
   "divider",
   {
     icon: "LockKeyhole",

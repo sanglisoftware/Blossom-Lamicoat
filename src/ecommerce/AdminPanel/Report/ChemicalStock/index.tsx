@@ -217,7 +217,7 @@ function Main() {
     tabulator.current = new Tabulator(tableRef.current, {
       data: [],
       layout: "fitColumns",
-      responsiveLayout: "collapse",
+      responsiveLayout: false,
       placeholder: "No matching records found",
       pagination: true,
       paginationSize: 5,

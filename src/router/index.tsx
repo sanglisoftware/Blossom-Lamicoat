@@ -65,6 +65,7 @@ import Validation from "../pages/Validation";
 import Chart from "../pages/Chart";
 import Slider from "../pages/Slider";
 import ImageZoom from "../pages/ImageZoom";
+import SalesInvoice from "../ecommerce/AdminPanel/SalesInvoice";
 
 // Ecommerce Admin
 import Layout from "../themes";
@@ -198,6 +199,7 @@ function Router() {
             { path: "RM-PVC-stock", element: <RMPVCStock/> },
             { path: "chemical-stock", element: <ChemicalStock/> },
             { path: "stock-management", element: <StockManagement/> },
+            { path: "sales-invoice", element: <SalesInvoice/> },
 
 
             { path: "cloth-rolling-form", element: <ClothRollingForm/> },

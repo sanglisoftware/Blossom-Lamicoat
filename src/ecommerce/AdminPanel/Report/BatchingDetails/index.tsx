@@ -30,7 +30,7 @@ function Main() {
       tabulator.current = new Tabulator(tableRef.current, {
         data: tableData,
         layout: "fitColumns",
-        responsiveLayout: "collapse",
+        responsiveLayout: false,
         height: "auto",
         placeholder: "No Data Available",
          pagination: true,
